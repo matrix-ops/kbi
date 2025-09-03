@@ -16,6 +16,15 @@ services:
       context: centos
     networks:
       - net
+  db_host:
+    container_name: db_host
+    image: mysql:5.7
+    environment:
+      - "MYSQL_ROOT_PASSWORD=123456"
+    volumes:
+      - /workspaces/kbi/db:/var/lib/mysql
+    networks:
+      - net
 networks:
   net:
     driver: bridge
