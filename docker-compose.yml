@@ -1,0 +1,21 @@
+version: '3'
+services:
+  jenkins:
+    container_name: jenkins
+    image: jenkins/jenkins
+    ports:
+      - '8080:8080'
+    volumes:
+      - /workspaces/kbi:/var/jenkins_home
+    networks:
+      - net
+  remote_host:
+    container_name: remote-host
+    image: remote-host
+    build: 
+      context: centos
+    networks:
+      - net
+networks:
+  net:
+    driver: bridge
