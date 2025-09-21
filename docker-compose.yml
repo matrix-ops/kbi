@@ -1,12 +1,16 @@
-version: '3'
+
 services:
   jenkins:
     container_name: jenkins
-    image: jenkins/jenkins
+    image: jenkins/docker
+    build:
+      context: jenkins-pipline
     ports:
       - '8080:8080'
     volumes:
       - /workspaces/kbi:/var/jenkins_home
+      - /workspaces/kbi/jenkins-ansible:/var/jenkins_home/ansible/
+      - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - net
   remote_host:
@@ -23,6 +27,18 @@ services:
       - "MYSQL_ROOT_PASSWORD=123456"
     volumes:
       - /workspaces/kbi/db:/var/lib/mysql
+    networks:
+      - net
+  gitlab:
+    image: gitlab/gitlab-ee:latest
+    container_name: gitlab
+    ports:
+      - '8070:80'
+    volumes:
+      - '/workspaces/kbi/githome/config:/etc/gitlab'
+      - '/workspaces/kbi/githome/logs:/var/log/gitlab'
+      - '/workspaces/kbi/githome/data:/var/opt/gitlab'
+    shm_size: '256m'
     networks:
       - net
 networks:
