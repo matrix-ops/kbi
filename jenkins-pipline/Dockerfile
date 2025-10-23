@@ -1,4 +1,4 @@
-FROM jenkins/jenkins:lts-centos
+FROM jenkins/jenkins
 USER root
 
 ARG DOCKER_CLIENT=docker-17.06.2-ce.tgz
